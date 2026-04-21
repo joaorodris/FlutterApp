@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'components.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -92,7 +94,38 @@ class _MyHomePageState extends State<MyHomePage> {
           // Column is also a layout widget. It takes a list of children and
           // arranges them vertically. By default, it sizes itself to fit its
           // children horizontally, and tries to be as tall as its parent.
-          //
+          //drawer: Drawer(
+  children: SafeArea(
+    child: ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        DrawerHeader(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primaryContainer,
+          ),
+          child: Align(
+            alignment: Alignment.bottomLeft,
+            child: Text(
+              'Menu',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.pages),
+          title: const Text('Componentes'),
+          onTap: () {
+            Navigator.pop(context); // Fecha o menu lateral
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ComponentsPage()),
+            );
+          },
+        ),
+      ],
+    ),
+  ),
+),
           // Column has various properties to control how it sizes itself and
           // how it positions its children. Here we use mainAxisAlignment to
           // center the children vertically; the main axis here is the vertical
@@ -103,7 +136,7 @@ class _MyHomePageState extends State<MyHomePage> {
           // action in the IDE, or press "p" in the console), to see the
           // wireframe for each widget.
           mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
+          child: <Widget>[
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',
@@ -111,12 +144,6 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
-    );
+      );
   }
 }
