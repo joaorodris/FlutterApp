@@ -58,7 +58,12 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
-  void ,() {
+  void _incrementCounter() { // <--- Nome correto e sem o ";" interno
+    setState(() {
+      // O restante do seu código continua igual...
+      _counter++;
+    });
+  }
     setState(() {
       // This call to setState tells the Flutter framework that something has
       // changed in this State, which causes it to rerun the build method below
@@ -136,7 +141,7 @@ class _MyHomePageState extends State<MyHomePage> {
           // action in the IDE, or press "p" in the console), to see the
           // wireframe for each widget.
           mainAxisAlignment: MainAxisAlignment.center,
-          child: <Widget>[
+          children: <Widget>[
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',
@@ -146,4 +151,3 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       );
   }
-}
